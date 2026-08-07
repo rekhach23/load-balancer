@@ -1,0 +1,48 @@
+services:
+
+  backend1:
+    build: ./node-server
+    restart: always
+    environment:
+      PORT: 7070
+
+  backend2:
+    build: ./python-server
+    restart: always
+    environment:
+      PORT: 7070
+
+  backend3:
+    build: ./springboot-server
+    restart: always
+    environment:
+      PORT: 7070
+
+  backend4:
+    build: ./csharp-server
+    restart: always
+    environment:
+      PORT: 7070
+
+  # backend5:
+  #   build: ./cpp-server
+  #   restart: always
+  #   environment:
+  #     PORT: 7070
+  backend6:
+    build: ./go-server
+    restart: always
+    environment:
+      PORT: 7070
+
+  java-load-balancer:
+    build: ./java-load-balancer
+    restart: always
+    ports:
+      - "7070:8080"
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+      - backend4
+      - backend6
